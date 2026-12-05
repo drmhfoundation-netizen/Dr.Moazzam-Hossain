@@ -1,4 +1,4 @@
-# Dr. Md. Moazzem Hossain — Official Website + CMS
+# Dr. Md. Moazzam Hossain — Official Website + CMS
 
 React + Vite + TypeScript, Supabase (Postgres, Auth, Storage, RLS), GSAP, pdf.js. Deploys on Netlify.
 
@@ -17,7 +17,7 @@ Give the editor the **Super Admin** or **Content Manager** role. The **Editor** 
 
 ## 1. Supabase setup
 1. Create a project at supabase.com.
-2. SQL Editor: run `001_schema.sql`, `002_seed_and_pdf_policy.sql`, `003_english_default_names.sql`, then `004_news_author.sql` (in `supabase/migrations/`).
+2. SQL Editor: run `001_schema.sql`, `002_seed_and_pdf_policy.sql`, `003_english_default_names.sql`, `004_news_author.sql`, then `005_fix_name_spelling.sql` (in `supabase/migrations/`).
 3. Authentication > Users > Add user (your email and password).
 4. Make yourself Super Admin (SQL Editor):
    `insert into admin_users (user_id, role, display_name) values ('<YOUR-USER-UUID>', 'super_admin', 'Admin');`

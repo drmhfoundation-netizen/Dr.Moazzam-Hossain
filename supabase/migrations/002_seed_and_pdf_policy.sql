@@ -27,7 +27,7 @@ insert into nav_items (label_bn,label_en,target,sort_order) values
 
 -- Only facts supplied by the website owner.
 update hero_profile set
-  name_bn=null, name_en='Dr. Md. Moazzem Hossain',
+  name_bn=null, name_en='Dr. Md. Moazzam Hossain',
   role_bn='প্রতিষ্ঠাতা চেয়ারম্যান, Narsingdi Presidency College', role_en='Founder Chairman, Narsingdi Presidency College',
   designation_bn='লেখক | গবেষক | শিক্ষাবিদ | সমাজচিন্তক | সংগঠক | পরিবেশবাদী',
   designation_en='Author | Researcher | Educator | Social Thinker | Organizer | Environmentalist',
@@ -35,7 +35,7 @@ update hero_profile set
 insert into career_highlights (value,label_bn,label_en,sort_order) values
  ('20','প্রকাশিত বই','Published books',1),('200','প্রকাশিত প্রবন্ধ','Published articles',2),
  ('300+','অপ্রকাশিত পাণ্ডুলিপি','Unpublished manuscripts',3),('30','সম্মাননা','Honors and recognitions',4);
-update site_settings set title_bn=null, title_en='Dr. Md. Moazzem Hossain',
+update site_settings set title_bn=null, title_en='Dr. Md. Moazzam Hossain',
   contact='{"address_professional":"Dr. MH Center, 206/27 West Brahmandi, Narsingdi Sadar, Narsingdi-1602, Bangladesh","address_present":"102, West Brahmandi, Narsingdi, Bangladesh","address_permanent":"Khainkut, Kundarpara, Shibpur, Narsingdi, Bangladesh"}'
 where id=1;
 insert into bio_entries (kind,year_label,title_bn,title_en,body_bn,body_en,status,sort_order) values
