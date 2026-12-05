@@ -49,7 +49,7 @@ export default function FieldInput({ f, v, set, rels, folder, track }: P) {
     case 'lines': return <textarea rows={4} value={(v || []).join('\n')} onChange={e => set(e.target.value.split('\n').map((s: string) => s.trim()).filter(Boolean))} />;
     case 'image': return (
       <>
-        {v && <img className="thumb" src={pub(v)} alt="" />}
+        {v && <img key={v} className="thumb" src={pub(v)} alt="⚠ File missing in storage. Upload it again." />}
         <input type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" disabled={busy}
           onChange={async e => { const file = e.target.files?.[0]; if (file) { const p = await up(file, 'image'); if (p) set(p); } e.target.value = ''; }} />
         {v && <button type="button" className="btn ghost" onClick={() => set(null)}>Remove</button>}

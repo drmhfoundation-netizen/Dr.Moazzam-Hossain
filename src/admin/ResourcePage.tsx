@@ -57,13 +57,19 @@ export function FormBody({ res, row, onDone, onCancel }: { res: Resource; row: a
     if (p.status === 'scheduled' && !p.publish_at) return toast('Choose a publish date for scheduled content', 'err');
     if (res.fields.some(f => f.name === 'published_on') && !p.published_on && p.status !== 'draft') p.published_on = (p.publish_at || new Date().toISOString()).slice(0, 10);
     setSaving(true);
+    // Always compare against the CURRENT database row, never a possibly stale copy held by the form.
+    let before = row;
+    if (!isNew) {
+      const { data: latest } = await supabase.from(res.key).select('*').eq(res.singleton ? 'id' : pk, res.singleton ? 1 : row[pk]).maybeSingle();
+      if (latest) before = latest;
+    }
     const q = res.singleton ? supabase.from(res.key).update(p).eq('id', 1)
       : isNew ? supabase.from(res.key).insert(p)
       : supabase.from(res.key).update(p).eq(pk, row[pk]);
     const { error } = await q;
     setSaving(false);
     if (error) return toast(error.message.includes('duplicate') ? 'That slug is already used. Change the slug.' : error.message, 'err');
-    if (!isNew) await cleanupOrphans(res, row, p);
+    if (!isNew) await cleanupOrphans(res, before, p);
     const kept = new Set(fileRefs(res, p).map(r => r.bucket + '|' + r.path));
     await removeRefs(fresh.current.filter(r => !kept.has(r.bucket + '|' + r.path)));
     toast('Saved');
@@ -97,7 +103,7 @@ export function Singleton({ res }: { res: Resource }) {
   const [n, setN] = useState(0);
   useEffect(() => { supabase.from(res.key).select('*').eq('id', 1).single().then(({ data }) => setRow(data)); }, [res.key, n]);
   if (!row) return <p>Loading…</p>;
-  return <><h1>{res.label}</h1><div style={{ maxWidth: 760 }}><FormBody key={n} res={res} row={row} onDone={() => setN(n + 1)} /></div></>;
+  return <><h1>{res.label}</h1><div style={{ maxWidth: 760 }}><FormBody key={n} res={res} row={row} onDone={() => { setRow(null); setN(n + 1); }} /></div></>;
 }
 
 export default function ResourcePage({ res }: { res: Resource }) {

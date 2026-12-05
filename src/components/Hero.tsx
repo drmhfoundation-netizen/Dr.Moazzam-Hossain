@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { useRows } from '../lib/hooks';
 import { useLang } from '../lib/i18n';
@@ -9,6 +9,8 @@ export default function Hero() {
   const { data: ps } = useRows('hero_profile', q => q.eq('id', 1));
   const { data: hl } = useRows('career_highlights', q => q.eq('visible', true).order('sort_order'));
   const p = ps[0];
+  const [broken, setBroken] = useState(false);
+  useEffect(() => setBroken(false), [p?.portrait_path]);
 
   useEffect(() => {
     if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -31,9 +33,9 @@ export default function Hero() {
           ))}
         </div>
         <div className="pt">
-          {p?.portrait_path
+          {p?.portrait_path && !broken
             ? <div style={{ height: '100%', transform: `translateX(${x}%) scale(${sc})`, transformOrigin: 'bottom center' }}>
-                <img src={pub(p.portrait_path)} alt={t(p.name_bn, p.name_en)} />
+                <img src={pub(p.portrait_path)} alt={t(p.name_bn, p.name_en)} onError={() => setBroken(true)} />
               </div>
             : <p className="hint">{t('অ্যাডমিন প্যানেল থেকে প্রতিকৃতি আপলোড করুন', 'Upload the portrait from Admin > Hero')}</p>}
         </div>
