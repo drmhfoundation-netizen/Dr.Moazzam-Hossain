@@ -118,8 +118,43 @@ export default function AdminApp() {
     return () => { sub.subscription.unsubscribe(); meta.remove(); };
   }, []);
   useEffect(() => {
-    if (!session) { setRole(undefined); return; }
-    supabase.from('admin_users').select('role').eq('user_id', session.user.id).maybeSingle().then(({ data }) => setRole(data?.role ?? null));
+    if (!session) {
+      setRole(undefined);
+      return;
+    }
+
+    let active = true;
+
+    const checkAdmin = async () => {
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('role')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (error) {
+        console.error('Admin role check failed:', error);
+        setRole(null);
+        setMsg({
+          m: `Database Error: ${error.message}`,
+          k: 'err'
+        });
+        return;
+      }
+
+      console.log('Logged-in user:', session.user.email);
+      console.log('Admin role:', data?.role);
+
+      setRole(data?.role ?? null);
+    };
+
+    checkAdmin();
+
+    return () => {
+      active = false;
+    };
   }, [session]);
 
   if (session === undefined) return null;
