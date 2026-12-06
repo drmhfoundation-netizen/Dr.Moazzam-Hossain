@@ -1,17 +1,21 @@
 import { useEffect, useRef, ReactNode } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+/**
+ * Fade-in on scroll. Uses IntersectionObserver (not fixed scroll positions), so it still works when
+ * content above it loads later and changes the page height. A safety timer guarantees content is never left hidden.
+ */
 export default function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !ref.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const tw = gsap.from(ref.current, {
-      opacity: 0, y: 36, duration: 0.9, ease: 'power2.out',
-      scrollTrigger: { trigger: ref.current, start: 'top 90%', once: true },
-    });
-    return () => { tw.scrollTrigger?.kill(); tw.kill(); };
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.set(el, { opacity: 0, y: 32 });
+    const show = () => gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', overwrite: true });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { show(); io.disconnect(); } }, { rootMargin: '0px 0px -5% 0px' });
+    io.observe(el);
+    const safety = setTimeout(show, 3500);
+    return () => { io.disconnect(); clearTimeout(safety); gsap.set(el, { clearProps: 'all' }); };
   }, []);
   return <div ref={ref}>{children}</div>;
 }
