@@ -31,7 +31,7 @@ update hero_profile set
   role_bn='প্রতিষ্ঠাতা চেয়ারম্যান, Narsingdi Presidency College', role_en='Founder Chairman, Narsingdi Presidency College',
   designation_bn='লেখক | গবেষক | শিক্ষাবিদ | সমাজচিন্তক | সংগঠক | পরিবেশবাদী',
   designation_en='Author | Researcher | Educator | Social Thinker | Organizer | Environmentalist',
-  intro_bn='শিক্ষকতা ও লেখালেখি তাঁর পেশা।', intro_en='Teaching and writing are his profession.' where id=1;
+  intro_bn='অধ্যাপনা ও লেখালেখি তাঁর পেশা।', intro_en='Teaching and writing are his profession.' where id=1;
 insert into career_highlights (value,label_bn,label_en,sort_order) values
  ('20','প্রকাশিত বই','Published books',1),('200','প্রকাশিত প্রবন্ধ','Published articles',2),
  ('300+','অপ্রকাশিত পাণ্ডুলিপি','Unpublished manuscripts',3),('30','সম্মাননা','Honors and recognitions',4);
